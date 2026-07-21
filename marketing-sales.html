@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسويق ومبيعات</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#07070a;color:#F0EEF8;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.container{width:100%;max-width:520px}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp 0.4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* INTRO */
+.tag{display:block;text-align:center;font-size:11px;font-weight:700;letter-spacing:3px;color:#60A5FA;margin-bottom:18px}
+.title{font-size:clamp(22px,6vw,34px);font-weight:900;line-height:1.2;text-align:center;margin-bottom:22px}
+.title .blue{background:linear-gradient(135deg,#2563EB,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.title .green{background:linear-gradient(135deg,#10B981,#34D399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.eq-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.eq-box{background:#0f0f14;border:1px solid #1c1c26;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center}
+.eq-box.m{border-color:rgba(37,99,235,0.3);color:#60A5FA}
+.eq-box.s{border-color:rgba(16,185,129,0.3);color:#34D399}
+.eq-box.r{border-color:rgba(245,158,11,0.3);color:#FCD34D;background:rgba(245,158,11,0.05)}
+.eq-sign{font-size:18px;font-weight:900;color:#52526a}
+
+.desc-card{background:#0f0f14;border:1px solid #1c1c26;border-radius:18px;padding:22px;margin-bottom:22px;position:relative;overflow:hidden}
+.desc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#2563EB,#10B981)}
+.desc-card p{font-size:14px;line-height:1.9;color:#aaa;margin-bottom:10px}
+.desc-card p:last-child{margin-bottom:0}
+.desc-card strong{color:#F0EEF8}
+
+.points{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.point{display:flex;align-items:center;gap:10px;background:#0f0f14;border:1px solid #1c1c26;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600}
+
+.btn-main{width:100%;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:white;border:none;border-radius:18px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.4)}
+
+/* QUIZ */
+.prog-wrap{margin-bottom:20px}
+.prog-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pill{display:inline-flex;align-items:center;background:rgba(37,99,235,0.1);border:1px solid rgba(37,99,235,0.2);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:700;color:#60A5FA}
+.counter{font-size:12px;color:#52526a;font-weight:600}
+.prog-bar{height:3px;background:#1c1c26;border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,#2563EB,#10B981);border-radius:100px;transition:width 0.4s ease}
+
+.q-card{background:#0f0f14;border:1px solid #1c1c26;border-radius:18px;padding:24px;margin-bottom:12px}
+.q-emoji{font-size:26px;display:block;margin-bottom:10px}
+.q-text{font-size:18px;font-weight:700;line-height:1.5}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:#0f0f14;border:1.5px solid #1c1c26;border-radius:14px;padding:13px 16px;text-align:right;font-family:inherit;font-size:14px;font-weight:500;color:#F0EEF8;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:10px}
+.opt-n{width:26px;height:26px;border-radius:7px;background:#15151c;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#52526a;flex-shrink:0;transition:all 0.2s}
+.opt:hover{border-color:#2563EB;background:rgba(37,99,235,0.05);transform:translateX(-3px)}
+.opt:hover .opt-n{background:#2563EB;color:white}
+
+/* RESULT */
+.res-hero{border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:14px;border:1.5px solid;position:relative;overflow:hidden}
+.res-hero::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.res-icon{font-size:48px;display:block;margin-bottom:12px;animation:pop 0.5s cubic-bezier(0.68,-0.55,0.265,1.55)}
+@keyframes pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.res-tag{font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:8px;opacity:0.8}
+.res-title{font-size:clamp(18px,5vw,26px);font-weight:900;margin-bottom:8px}
+.res-sub{font-size:14px;opacity:0.7;line-height:1.6}
+
+.card{background:#0f0f14;border:1px solid #1c1c26;border-radius:18px;padding:20px;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:700;color:#52526a;margin-bottom:16px}
+
+.axis-row{margin-bottom:13px}
+.axis-row:last-child{margin-bottom:0}
+.axis-info{display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;font-weight:600}
+.axis-bg{height:7px;background:#1c1c26;border-radius:100px;overflow:hidden}
+.axis-fill{height:100%;border-radius:100px;transition:width 1.2s ease;width:0%}
+
+.analysis{font-size:14px;line-height:1.9;color:#aaa}
+.analysis p{margin-bottom:10px}
+.analysis p:last-child{margin-bottom:0}
+.analysis strong{color:#F0EEF8}
+
+.item{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1c1c26}
+.item:last-child{border-bottom:none;padding-bottom:0}
+.item-icon{font-size:15px;flex-shrink:0;margin-top:2px}
+.item-text{font-size:13px;line-height:1.7;color:#aaa}
+
+.cta-card{background:linear-gradient(135deg,rgba(37,99,235,0.08),rgba(16,185,129,0.05));border:1px solid rgba(37,99,235,0.2);border-radius:18px;padding:24px;text-align:center;margin-bottom:14px}
+.cta-name{font-size:16px;font-weight:800;margin-bottom:4px}
+.cta-role{font-size:12px;color:#52526a;margin-bottom:14px}
+.cta-msg{font-size:14px;line-height:1.85;color:#aaa;margin-bottom:18px}
+
+.btn-wa{width:100%;background:#25D366;color:#000;border:none;border-radius:18px;padding:14px;font-size:16px;font-weight:800;cursor:pointer;transition:all 0.2s;font-family:inherit;margin-bottom:10px}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,211,102,0.35)}
+.btn-retry{width:100%;background:transparent;border:1.5px solid #1c1c26;color:#52526a;border-radius:18px;padding:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-retry:hover{border-color:#444;color:#F0EEF8}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="screen active" id="s-intro">
+  <div class="tag">تشخيص تسويق ومبيعات</div>
+  <h1 class="title"><span class="blue">تسويق</span> + <span class="green">مبيعات</span> = نمو<br>ناقص واحد؟ بزنسك واقف.</h1>
+
+  <div class="eq-row">
+    <div class="eq-box m">🎯 التسويق<br><small style="font-weight:400;opacity:0.7">يجيبلك الناس</small></div>
+    <div class="eq-sign">+</div>
+    <div class="eq-box s">💰 المبيعات<br><small style="font-weight:400;opacity:0.7">بتحول لمصاري</small></div>
+    <div class="eq-sign">=</div>
+    <div class="eq-box r">🚀 نمو حقيقي</div>
+  </div>
+
+  <div class="desc-card">
+    <p>كل صاحب بزنس بيحلم يشوف البزنس الخاص فيه ينمو — بس كثار بيشتغلوا وبيتعبوا ولكن النتيجة مش بمستوى الجهد.</p>
+    <p>السبب في الغالب مش المنتج ومش الخدمة.<br>السبب إن <strong>التسويق والمبيعات منفصلين عن بعض.</strong></p>
+    <p>التسويق مهمته يجيبلك ناس مهتمين — يعرّفهم عليك، يبني ثقتهم، ويخليهم يطرقوا بابك.<br>المبيعات مهمتها تحول هاد الاهتمام لمصاري حقيقية — تفهم الزبون، تقنعه، وتسكّر الصفقة.</p>
+    <p>لما التسويق ضعيف — ما في ناس كافيين بيوصلوك.<br>لما المبيعات ضعيفة — الناس اللي بتوصلك بتروح بدون ما تشتري.<br>لما الاثنين ضعيفين — البزنس الخاص فيك بيدور بمكانه مهما اشتغلت وتعبت.</p>
+    <p>هاد الاختبار مش أسئلة نظرية — هو <strong>تشخيص حقيقي لوضعك.</strong></p>
+  </div>
+
+  <div class="points">
+    <div class="point">📊 9 أسئلة تشخيصية</div>
+    <div class="point">🎯 تحليل مفصل للتسويق والمبيعات</div>
+    <div class="point">⚡ خطوات عملية حسب وضعك</div>
+  </div>
+
+  <button class="btn-main" onclick="start()">ابدأ التشخيص ←</button>
+</div>
+
+<div class="screen" id="s-quiz">
+  <div class="prog-wrap">
+    <div class="prog-top">
+      <div class="pill" id="pill"></div>
+      <span class="counter">سؤال <span id="qn">1</span> من 9</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  </div>
+  <div class="q-card">
+    <span class="q-emoji" id="qemoji"></span>
+    <p class="q-text" id="qtext"></p>
+  </div>
+  <div class="opts" id="opts"></div>
+</div>
+
+<div class="screen" id="s-result">
+  <div class="res-hero" id="rhero">
+    <span class="res-icon" id="ricon"></span>
+    <div class="res-tag" id="rtag"></div>
+    <div class="res-title" id="rtitle"></div>
+    <div class="res-sub" id="rsub"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 مستواك على المحاور</div>
+    <div class="axis-row">
+      <div class="axis-info"><span>🎯 التسويق</span><span id="p1" style="color:#60A5FA">--</span></div>
+      <div class="axis-bg"><div class="axis-fill" id="b1" style="background:#2563EB"></div></div>
+    </div>
+    <div class="axis-row">
+      <div class="axis-info"><span>💰 المبيعات</span><span id="p2" style="color:#34D399">--</span></div>
+      <div class="axis-bg"><div class="axis-fill" id="b2" style="background:#10B981"></div></div>
+    </div>
+    <div class="axis-row">
+      <div class="axis-info"><span>🔗 الربط بين الاثنين</span><span id="p3" style="color:#FCD34D">--</span></div>
+      <div class="axis-bg"><div class="axis-fill" id="b3" style="background:#F59E0B"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🔍 التحليل التفصيلي</div>
+    <div class="analysis" id="analysis"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚡ شو لاحظناه من أجوبتك</div>
+    <div id="items"></div>
+  </div>
+
+  <div class="cta-card">
+    <div class="cta-name">مهران جبارين</div>
+    <div class="cta-role">مستشار تسويق ومبيعات — ترند ميديا</div>
+    <p class="cta-msg" id="ctamsg"></p>
+    <button class="btn-wa" onclick="window.open('https://wa.me/972526512009?text=مرحبا، عملت اختبار التسويق والمبيعات وبدي أحجز استشارة','_blank')">📞 احجز استشارة معي</button>
+    <button class="btn-retry" onclick="start()">🔄 كرر الاختبار</button>
+  </div>
+</div>
+
+</div>
+<script>
+var qs=[
+  {sec:'🎯 التسويق',em:'📣',tx:'كيف بيعرف الزبون الجديد عنك؟',ops:[
+    {tx:'التوصيات والمعارف بس',sc:[4,0,0],ins:'الاعتماد على التوصيات بس بيحدد نموك — ما في تسويق منظم يجيبلك ناس جدد باستمرار'},
+    {tx:'السوشيال ميديا أحياناً',sc:[10,0,0]},
+    {tx:'عندي محتوى منتظم وناس بتيجي لحالها',sc:[20,0,0],str:'محتوى منتظم يعني تسويق بيشتغل حتى لما أنت مش موجود'},
+    {tx:'إعلانات مدفوعة',sc:[16,0,0],str:'الإعلانات المدفوعة تعني عندك نظام تسويق واضح'}
+  ]},
+  {sec:'🎯 التسويق',em:'🎯',tx:'هل عندك رسالة تسويقية واضحة — جملة وحدة بتشرح شو بتقدم ولمين؟',ops:[
+    {tx:'لا، صعب أشرح بجملة وحدة',sc:[0,0,0],ins:'بدون رسالة واضحة الزبون ما بيفهم ليش يختارك'},
+    {tx:'عندي بس مش متأكد إنها صح',sc:[8,0,0]},
+    {tx:'آه وناس بتفهم فوراً شو بعمل',sc:[20,0,0],str:'رسالة واضحة تعني تسويق أسهل وأرخص وزبائن أكثر'},
+    {tx:'ما فكرت بهاد بعد',sc:[0,0,0],ins:'الرسالة التسويقية هي أساس كل تسويق — بدونها كل مصاريك على التسويق ناقصة'}
+  ]},
+  {sec:'🎯 التسويق',em:'👥',tx:'هل بتعرف مين زبونك المستهدف بالتحديد؟',ops:[
+    {tx:'كل الناس ممكن يشتروا مني',sc:[0,0,0],ins:'من يتكلم لكل الناس لا يصل لأحد — التخصص بالجمهور بيقلل التكلفة ويزيد المبيعات'},
+    {tx:'عندي فكرة عامة عنه',sc:[8,0,0]},
+    {tx:'بعرفه بالتفصيل — عمره، مشكلته، كيف يفكر',sc:[20,0,0],str:'معرفة الجمهور بالتفصيل هي أقوى أداة تسويقية عندك'},
+    {tx:'بعرف بس ما طبقت هاد بتسويقي',sc:[10,0,0],ins:'معرفة الجمهور بدون تطبيق — فرصة ضايعة'}
+  ]},
+  {sec:'💰 المبيعات',em:'💬',tx:'لما زبون محتمل بيتواصل معك — شو بيصير؟',ops:[
+    {tx:'بحكيله عن خدمتي وبنتظر',sc:[0,4,0],ins:'الحكي عن الخدمة بدون ما تفهم احتياج الزبون هو أكثر سبب لخسارة البيعة'},
+    {tx:'بسأله شو محتاج وبحاول أساعده',sc:[0,16,0],str:'السؤال قبل البيع هو اللي بيفرق البائع المحترف عن العادي'},
+    {tx:'عندي طريقة واضحة أتبعها',sc:[0,20,0],str:'نظام مبيعات واضح يعني نتائج ثابتة ومتوقعة'},
+    {tx:'بعطيه السعر وبشوف',sc:[0,2,0],ins:'إعطاء السعر مباشرة بدون ما تبيع القيمة هو أول سبب لخسارة الزبون'}
+  ]},
+  {sec:'💰 المبيعات',em:'📊',tx:'من كل 100 شخص بيتواصل معك — كم واحد بيشتري فعلاً؟',ops:[
+    {tx:'أقل من 10',sc:[0,0,0],ins:'أقل من 10% معناه 90 زبون من كل 100 بيروحوا — في مشكلة واضحة بعملية المبيعات'},
+    {tx:'بين 10 و25',sc:[0,10,0]},
+    {tx:'بين 25 و50',sc:[0,16,0],str:'معدل تحويل منيح — بتقدر ترفعه أكثر بتحسين عملية المبيعات'},
+    {tx:'أكثر من 50',sc:[0,20,0],str:'معدل تحويل عالي — المطلوب تسويق يجيبلك أكثر ناس'}
+  ]},
+  {sec:'💰 المبيعات',em:'🔄',tx:'لما زبون بيسألك وما يشتري — شو بتعمل؟',ops:[
+    {tx:'ما بعمل إشي، لو بده بيرجع',sc:[0,0,0],ins:'79% من الناس اللي ما اشتروا ما بيرجعوا لحالهم — المتابعة مش اختياري'},
+    {tx:'بعيد عليه مرة وحدة',sc:[0,10,0]},
+    {tx:'عندي نظام متابعة واضح',sc:[0,20,0],str:'نظام المتابعة هو اللي بيحول الاهتمام لمبيعات فعلية'},
+    {tx:'بنتظر فترة وبعدين بتواصل',sc:[0,12,0]}
+  ]},
+  {sec:'🔗 الربط بين الاثنين',em:'🔗',tx:'لما حدا بيشوف محتواك — شو الخطوة الجاية اللي بتطلبها منه؟',ops:[
+    {tx:'ما في خطوة واضحة',sc:[0,0,0],ins:'محتوى بدون خطوة واضحة يعني تسويق بدون مبيعات — بتبني اهتمام بس ما بتحوله لزبون'},
+    {tx:'ممكن يتواصل معي لو بده',sc:[0,0,6]},
+    {tx:'عندي CTA واضح بكل محتوى',sc:[0,0,20],str:'ربط المحتوى بخطوة واضحة هو اللي يحول المتابع لزبون'},
+    {tx:'بعتمد على إنه يبحث عني لحاله',sc:[0,0,2],ins:'انتظار الزبون يبحث عنك لحاله بيضيع 80% من الاهتمام اللي بنيته'}
+  ]},
+  {sec:'🔗 الربط بين الاثنين',em:'💸',tx:'كم نسبة دخلك بتصرفها على التسويق؟',ops:[
+    {tx:'ما بصرف إشي',sc:[0,0,0],ins:'صفر تسويق يعني صفر نمو — البزنس اللي ما بيستثمر بجلب زبائن جدد بيعيش على القدام بس'},
+    {tx:'أقل من 5%',sc:[0,0,8]},
+    {tx:'بين 5% و15%',sc:[0,0,16],str:'نسبة استثمار بالتسويق تعكس جدية في النمو'},
+    {tx:'أكثر من 15%',sc:[0,0,20],str:'استثمار عالي بالتسويق — المطلوب التأكد إنه موجه صح'}
+  ]},
+  {sec:'🔗 الربط بين الاثنين',em:'📈',tx:'هل بتعرف أي خدمة أو منتج بيبيع أكثر عندك وليش؟',ops:[
+    {tx:'كل شي ببيع بنفس النسبة',sc:[0,0,4]},
+    {tx:'بلاحظ بس ما حللت',sc:[0,0,8]},
+    {tx:'آه وبركز عليه بتسويقي',sc:[0,0,20],str:'تركيز التسويق على أكثر منتج مبيعاً هو أذكى استخدام للميزانية'},
+    {tx:'ما انتبهت لهاد',sc:[0,0,0],ins:'من ما تعرف أي منتج بيبيع أكثر ما بتقدر توجه تسويقك صح'}
+  ]}
+];
+
+var rs={
+  low:{icon:'🔴',tag:'بزنسك بيمشي بدون خارطة طريق',title:'التسويق والمبيعات منفصلين تماماً',sub:'الأرقام اللي طلعت من أجوبتك بتقول إن في مشكلة حقيقية لازم تتحل قبل أي شي ثاني.',color:'#EF4444',bc:'rgba(239,68,68,0.25)',bg:'rgba(239,68,68,0.06)',gr:'linear-gradient(90deg,#EF4444,#F87171)',
+  an:'<p>الأرقام اللي شفناها بتقول إشي واحد واضح: مش في مشكلة بالمنتج أو الخدمة — في مشكلة بالطريقة.</p><p>التسويق عندك مش منظم، والمبيعات بتعتمد على الحظ والتوصيات. كل زبون بيجيك بيكلفك وقت وجهد أكثر مما يجب، ومعظم الناس اللي بيسألوا عنك ما بيشتروا — لأن ما في عملية واضحة تحولهم من مهتم لزبون.</p><p>النتيجة؟ بتشتغل بجد وما بتشوف نتيجة بمستوى الجهد.</p><p>المشكلة مش إنك مش شاطر. المشكلة إن <strong>تسويقك وبيعك بيشتغلوا بدون بعض.</strong> التسويق بيجيب اهتمام — بس ما في مبيعات تحوله لمصاري. المبيعات بتشتغل — بس ما في تسويق يجيبلها ناس كافيين.</p>',
+  cta:'في استشارة وحدة معي رح نحدد وين بالضبط بتضيع زبائنك، وكيف تبني نظام تسويق ومبيعات يشتغلوا مع بعض ويعطوك نتيجة حقيقية. احجز الآن قبل ما تضيع زبائن أكثر.'},
+  medLow:{icon:'🟠',tag:'واحد منهم ضعيف — وهاد بيوقف النمو',title:'عندك أساس — بس في ثغرة كبيرة',sub:'إما تسويقك منيح وبيجيبلك ناس بس ما بيشتروا، أو بيعك منيح بس ما في تسويق يجيبلك ناس كافيين.',color:'#F59E0B',bc:'rgba(245,158,11,0.25)',bg:'rgba(245,158,11,0.06)',gr:'linear-gradient(90deg,#F59E0B,#FCD34D)',
+  an:'<p>مش من الصفر — عندك بزنس شغال وزبائن بيجوك. بس الأرقام بتقول إنك بتضيع فرص كثيرة بدون ما تحس.</p><p>الثغرة بين التسويق والمبيعات هي اللي بتمنعك تنمو. كل زبون بيسألك وما يشتري — خسارة حقيقية. كل شخص بيشوف محتواك وما يتواصل — فرصة ضايعة.</p><p><strong>التسويق والمبيعات مش شيئين منفصلين — هم نظام وحد.</strong> لما أحدهم ضعيف الثاني ما بيقدر يشتغل بكفاءة مهما كان قوي.</p>',
+  cta:'الأخطاء اللي شفناها بأجوبتك مش نظرية — هي اللي بتفسر ليش بعض الزبائن ما بيرجعوا وليش النمو بطيء. احجز استشارة ومنشوف مع بعض كيف نصلحها.'},
+  medHigh:{icon:'🟡',tag:'بزنسك منيح — بس ما وصل لطاقته الكاملة',title:'عندك نظام — بس في تفاصيل بتفرق',sub:'أنت من القلة اللي عندهم وعي حقيقي بالتسويق والمبيعات. بس في فرق كبير بين منيح وممتاز.',color:'#10B981',bc:'rgba(16,185,129,0.25)',bg:'rgba(16,185,129,0.06)',gr:'linear-gradient(90deg,#10B981,#34D399)',
+  an:'<p>أنت من القلة اللي عندهم وعي حقيقي بالتسويق والمبيعات. بتعرف جمهورك، عندك محتوى، وبتتابع زبائنك.</p><p>بس في فرق كبير بين منيح وممتاز — والفرق هو النظام.</p><p>منيح = بتعمل الأشياء الصح أحياناً.<br><strong>ممتاز = عندك نظام بيشتغل حتى لما أنت مش موجود.</strong></p><p>التسويق عندك بيجيب اهتمام — بس ممكن يكون أكثر وأرخص. المبيعات عندك بتشتغل — بس ممكن تكون نسبة التحويل أعلى.</p>',
+  cta:'أنت منيح — بس الفرق بين منيح وممتاز هو جلسة وحدة. رح نحدد وين أعلى فرصة نمو عندك وكيف تبني نظام يضاعف نتائجك بنفس الجهد الحالي أو أقل.'},
+  high:{icon:'🟢',tag:'أنت تقريباً وصلت',title:'نظام متكامل — في خطوة وحدة ناقصة',sub:'الأرقام تقول إنك بتشتغل بذكاء. تسويقك منظم، بتعرف زبونك، وعندك نسبة تحويل منيحة.',color:'#2563EB',bc:'rgba(37,99,235,0.25)',bg:'rgba(37,99,235,0.06)',gr:'linear-gradient(90deg,#2563EB,#60A5FA)',
+  an:'<p>الأرقام اللي شفناها تقول إنك بتشتغل بذكاء. تسويقك منظم، بتعرف زبونك، وعندك نسبة تحويل منيحة.</p><p>بس في شي واحد بيفرق بين بزنس منيح وبزنس استثنائي: <strong>النظام اللي بيشتغل بدونك.</strong></p><p>هسا بزنسك بيعتمد عليك أنت — على طاقتك، وقتك، وحضورك. البزنس الاستثنائي بيشتغل كآلة — التسويق بيجيب ناس، المبيعات بتحولهم لزبائن، والنظام بيكرر هاد تلقائياً.</p>',
+  cta:'في جلسة وحدة رح نشوف كيف تحول ما عندك لنظام متكامل يشتغل بدون ما تكون أنت الوقود الوحيد فيه. احجز الآن وابدأ المرحلة الجاية.'}
+};
+
+var cur=0,axes=[0,0,0],ins=[],str=[];
+
+function start(){cur=0;axes=[0,0,0];ins=[];str=[];show('s-quiz');renderQ();}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active')});document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+function renderQ(){
+  var q=qs[cur];
+  var pct=Math.round(cur/qs.length*100);
+  document.getElementById('qn').textContent=cur+1;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('pill').textContent=q.sec;
+  document.getElementById('qemoji').textContent=q.em;
+  document.getElementById('qtext').textContent=q.tx;
+  var ns=['أ','ب','ج','د'];
+  var o=document.getElementById('opts');
+  o.innerHTML='';
+  q.ops.forEach(function(op,i){
+    var b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML='<div class="opt-n">'+ns[i]+'</div>'+op.tx;
+    b.onclick=function(){pick(op);};
+    o.appendChild(b);
+  });
+}
+
+function pick(op){
+  op.sc.forEach(function(v,i){axes[i]+=v;});
+  if(op.ins) ins.push(op.ins);
+  if(op.str) str.push(op.str);
+  cur++;
+  if(cur<qs.length) setTimeout(renderQ,350);
+  else setTimeout(showResult,350);
+}
+
+function showResult(){
+  var max=60;
+  var pcts=axes.map(function(v){return Math.min(100,Math.round(v/max*100));});
+  var avg=Math.round(pcts.reduce(function(a,b){return a+b;},0)/3);
+  var r;
+  if(avg>=70) r=rs.high;
+  else if(avg>=50) r=rs.medHigh;
+  else if(avg>=30) r=rs.medLow;
+  else r=rs.low;
+
+  var h=document.getElementById('rhero');
+  h.style.background=r.bg;
+  h.style.borderColor=r.bc;
+  document.getElementById('ricon').textContent=r.icon;
+  document.getElementById('rtag').textContent=r.tag;
+  document.getElementById('rtag').style.color=r.color;
+  document.getElementById('rtitle').textContent=r.title;
+  document.getElementById('rsub').textContent=r.sub;
+  document.getElementById('analysis').innerHTML=r.an;
+  document.getElementById('ctamsg').textContent=r.cta;
+
+  show('s-result');
+
+  setTimeout(function(){
+    var ids=['b1','b2','b3'],pids=['p1','p2','p3'];
+    pcts.forEach(function(p,i){
+      document.getElementById(ids[i]).style.width=p+'%';
+      document.getElementById(pids[i]).textContent=p+'%';
+    });
+  },400);
+
+  var il=document.getElementById('items');
+  il.innerHTML='';
+  var all=ins.map(function(t){return{ic:'⚠️',tx:t};}).concat(str.map(function(t){return{ic:'✅',tx:t};}));
+  if(!all.length){
+    il.innerHTML='<p style="color:#555;font-size:13px;text-align:center;padding:10px">راجع أجوبتك لتشوف التفاصيل.</p>';
+  } else {
+    all.slice(0,6).forEach(function(item){
+      var d=document.createElement('div');
+      d.className='item';
+      d.innerHTML='<div class="item-icon">'+item.ic+'</div><div class="item-text">'+item.tx+'</div>';
+      il.appendChild(d);
+    });
+  }
+}
+</script>
+</body>
+</html>
